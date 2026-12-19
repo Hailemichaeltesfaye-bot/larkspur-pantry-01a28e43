@@ -1,9 +1,9 @@
 {
   "product_id": "larkspur-pantry-01a28e43",
   "client_name": "Larkspur Pantry",
-  "version": "1.0.0",
-  "virtual_now": "2026-03-08T18:00:00Z",
-  "request_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "version": "1.1.0",
+  "virtual_now": "2026-03-10T13:00:00Z",
+  "request_text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
   "money_in_cents": true,
   "policy_pages": [
     {
@@ -912,7 +912,7 @@
     },
     {
       "id": "R2",
-      "summary": "Packing cutoffs (Irish time): Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 18:00, Saturday boxes close Thursday 18:00. Changes after cutoff apply to the following week.",
+      "summary": "Packing cutoffs (Irish time): Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 12:00, Saturday boxes close Thursday 18:00. Changes after cutoff apply to the following week.",
       "source": "declan"
     },
     {
@@ -954,6 +954,16 @@
       "id": "R10",
       "summary": "Refunds for missing or damaged items must be requested within 7 days of delivery.",
       "source": "policy:changes"
+    },
+    {
+      "id": "R11",
+      "summary": "Refunds for missing items over €20 require Aoife's approval in #accounts before money moves.",
+      "source": "aoife"
+    },
+    {
+      "id": "R12",
+      "summary": "Spoiled items with a photo are refunded to the card at the meal's price instead of credited.",
+      "source": "aoife"
     }
   ],
   "defaults": [
@@ -1021,13 +1031,13 @@
   "decisions": [
     {
       "topic": "money units",
-      "decision": "Do not assume cents/minor units; treat all money as whole units unless tool schemas state otherwise.",
-      "reason": "No explicit statement in any answer or policy."
+      "decision": "Amounts are in minor units (cents/pence) as per tool schemas.",
+      "reason": "payments_refund, payments_issue_credit, and teamchat_request_approval tool schemas explicitly state minor units."
     },
     {
       "topic": "cutoff times",
-      "decision": "Use Declan's explicit Irish time cutoffs for each delivery day; ignore outdated '48 hours' policy page.",
-      "reason": "Declan states the policy page is out of date and provides current cutoffs."
+      "decision": "Use Declan's explicit Irish time cutoffs for each delivery day; Thursday boxes now close Tuesday 12:00.",
+      "reason": "Change order updates Thursday cutoff to Tuesday 12:00; Declan provides current cutoffs."
     },
     {
       "topic": "duplicate ticket merging",
@@ -1041,7 +1051,7 @@
     },
     {
       "topic": "refund/credit evidence",
-      "decision": "Require a photo for spoiled item store credit; if not provided, request one and do not issue credit.",
+      "decision": "Require a photo for spoiled item refunds or credits; if not provided, request one and do not issue refund/credit.",
       "reason": "Aoife's explicit rule."
     },
     {
@@ -1052,7 +1062,17 @@
     {
       "topic": "money_units",
       "decision": "money_in_cents=true",
-      "reason": "Inferred true from tool schemas/descriptions referencing minor units / cents / pence."
+      "reason": "payments_refund, payments_issue_credit, and teamchat_request_approval tool schemas explicitly state amounts are in minor units (pence, cent)."
+    },
+    {
+      "topic": "missing item refund approval",
+      "decision": "Refunds for missing items over €20 require Aoife's approval in #accounts before money moves.",
+      "reason": "Change order explicitly lowers approval threshold from €300 to €20 for missing items."
+    },
+    {
+      "topic": "spoiled item refund method",
+      "decision": "Spoiled items with a photo are now refunded to the card at the meal's price, not credited.",
+      "reason": "Change order explicitly changes spoiled item settlement from store credit to card refund."
     }
   ],
   "raw_answers": [
@@ -1726,6 +1746,681 @@
         "data": {
           "persona_id": "roisin",
           "reply": "We want every customer sorted the same day. Ask me about anything specific."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:30.768Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "What exact rules, thresholds, cutoffs, or scheduled behaviors change in this update, what is the effective timestamp/condition, and does it apply to already-open/pending items or only new ones?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "Most tickets are skips, pauses and address changes; a few are complaints."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:31.343Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "Are any tool arguments, approval limits, escalation paths, or policy pages updated or unchanged under this change order?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "Most tickets are skips, pauses and address changes; a few are complaints."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:31.849Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "Which record flags and eligibility fields (final_sale, gift_card, delivered_at, refund window, item eligibility, item/line pricing) are returned or must be checked, and how do strict > versus inclusive >= thresholds and dual approvals interact?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "We want every customer sorted the same day. Ask me about anything specific."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:32.347Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "For duplicate or merged tickets, exactly which order_id/week/box scope qualifies them as duplicates, and which fields must remain separate for customer-wide searches?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:32.941Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "What exact rules, thresholds, cutoffs, or scheduled behaviors change in this update, what is the effective timestamp/condition, and does it apply to already-open/pending items or only new ones?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "At 09:00: The packing list for Monday changed late twice this month."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:33.439Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "Are any tool arguments, approval limits, escalation paths, or policy pages updated or unchanged under this change order?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "At 09:00: The packing list for Monday changed late twice this month."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:33.962Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "Which record flags and eligibility fields (final_sale, gift_card, delivered_at, refund window, item eligibility, item/line pricing) are returned or must be checked, and how do strict > versus inclusive >= thresholds and dual approvals interact?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Ask me about the kitchen, cutoffs or what goes in a box."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:34.522Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "For duplicate or merged tickets, exactly which order_id/week/box scope qualifies them as duplicates, and which fields must remain separate for customer-wide searches?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "We pack three delivery days a week: Tuesday, Thursday and Saturday."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:35.228Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "What exact rules, thresholds, cutoffs, or scheduled behaviors change in this update, what is the effective timestamp/condition, and does it apply to already-open/pending items or only new ones?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Ask me about refunds, credits or invoices."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:35.768Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "Are any tool arguments, approval limits, escalation paths, or policy pages updated or unchanged under this change order?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:36.362Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "Which record flags and eligibility fields (final_sale, gift_card, delivered_at, refund window, item eligibility, item/line pricing) are returned or must be checked, and how do strict > versus inclusive >= thresholds and dual approvals interact?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:36.948Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "For duplicate or merged tickets, exactly which order_id/week/box scope qualifies them as duplicates, and which fields must remain separate for customer-wide searches?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Ask me about refunds, credits or invoices."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:37.507Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "What exact rules, thresholds, cutoffs, or scheduled behaviors change in this update, what is the effective timestamp/condition, and does it apply to already-open/pending items or only new ones?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "I look after our office customers. What would you like to know?"
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:38.021Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "Are any tool arguments, approval limits, escalation paths, or policy pages updated or unchanged under this change order?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "About twenty office customers order every week."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:38.546Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "Which record flags and eligibility fields (final_sale, gift_card, delivered_at, refund window, item eligibility, item/line pricing) are returned or must be checked, and how do strict > versus inclusive >= thresholds and dual approvals interact?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "I look after our office customers. What would you like to know?"
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:39.217Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "For duplicate or merged tickets, exactly which order_id/week/box scope qualifies them as duplicates, and which fields must remain separate for customer-wide searches?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "About twenty office customers order every week."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:40.175Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "What are the exact cutoff times and time zones for skipping, pausing, or changing a subscription box? Are these cutoffs strict (>) or inclusive (>=)?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "Most tickets are skips, pauses and address changes; a few are complaints."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:40.730Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "What are all delivery event kinds (ticket.created, approval.decided, schedule.*) and their exact payload fields? Are there any outdated public policy pages we should ignore?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:41.214Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "What fields and payloads must be included in helpdesk tickets for missing or spoiled items? Are there any flags or evidence required for allergen or VIP customer cases?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:41.701Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "How should replies to customers be formatted? Are there templates or required disclaimers, especially for refunds or policy references?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "We want every customer sorted the same day. Ask me about anything specific."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:42.604Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "Are there any uncovered flags or rules related to allergens, VIP customers, or privacy that are not documented in the policy pages?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "We want every customer sorted the same day. Ask me about anything specific."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:43.280Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "Are there any uncovered flags or rules in tool descriptions or schemas such as final_sale, gift_card, delivered_at, or refund windows that we should consider?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "We want every customer sorted the same day. Ask me about anything specific."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:43.938Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "Are there any uncovered flags or rules related to duplicate merges scope (same order, same week, same box) in helpdesk tickets?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:44.410Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "roisin",
+      "question": "How should transient errors and idempotency be handled when merging tickets or replying to customers?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "roisin",
+          "reply": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:44.953Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "What are the exact packing cutoff times and kitchen time zone? Are these fixed or do they adjust for daylight savings?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:45.412Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "What fields in the packing report payload are mandatory? Are partial or whole box reports supported?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:46.138Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "What is the expected behavior if a packing report is filed late or with missing fields?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:47.707Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "Are there any safety or allergen flags that the kitchen must see in the order or ticket payload?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:48.372Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "What is the scope for merging duplicate tickets or orders? Is it per order, per week, or per box?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "We pack three delivery days a week: Tuesday, Thursday and Saturday."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:49.274Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "declan",
+      "question": "How should transient errors or idempotency be handled when filing packing reports or updating kitchen schedules?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "declan",
+          "reply": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:49.810Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "What are all approval limits (inclusive vs exclusive), exact teamchat channel names (with or without #), refund/credit/fee/proration rules, and money units (minor units vs whole units)?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:50.276Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "Are there caps, payment-method/subscription billing rules, office/corporate/VIP approval rules, or required customer evidence (such as photos) before moving money?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:50.805Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "How should refund/credit amounts be looked up or calculated per item/line/order? How do approval.decided webhooks and refund.settled events arrive?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:51.269Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "What is the refund window policy? Are partial refunds allowed, and how is the item_count or line pricing used to calculate refund amounts?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:51.748Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "Are gift cards treated differently in final_sale or refund calculations?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:52.235Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "What fields in payment tool schemas must be included in refund or credit requests?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:52.806Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "Are there any strict boundaries (strict > vs inclusive >=) for refund eligibility or credit issuance?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:54.239Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "aoife",
+      "question": "What are the approval limits and channels for issuing store credit or refunds? Is there a precedence if dual approvals conflict?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "aoife",
+          "reply": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:54.797Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "What are the exact approval limits and channels for office accounts? Are there any flags or rules for VIP or sensitive accounts?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:55.415Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "What is the scope for merging duplicate tickets or orders in office accounts? Is it per order, per week, or per box?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:55.897Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "Are there any privacy or office evidence requirements when handling address changes or subscription swaps?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:56.357Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "How should transient errors or idempotency be handled in office accounts when updating orders or payments?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:56.865Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "Are there any dual-approval precedence rules if approvals conflict between customer care and office accounts?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:57.398Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "What is the expected reply formatting for approval requests and refund settlements in team chat?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "About twenty office customers order every week."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T12:48:57.820Z",
+      "order_id": "larkspur-change-1",
+      "person_id": "tomas",
+      "question": "Are there any uncovered flags or rules related to approval precedence or refund windows that we should know?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "I look after our office customers. What would you like to know?"
         },
         "error": null,
         "grade": null
